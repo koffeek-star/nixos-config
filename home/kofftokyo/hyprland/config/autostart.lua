@@ -1,0 +1,8 @@
+-- Serpantinum is started automatically by `systemd.user.services.serpantinum`
+-- via the UWSM session (`hyprland-uwsm`). Do NOT call `hl.exec_cmd("serpantinumd start")`
+-- here, otherwise the shell daemon will be launched twice.
+--
+-- Add your own autostart applications below if needed:
+-- hl.on("hyprland.start", function()
+--   hl.exec_cmd("telegram-desktop -startintray")
+-- end)
