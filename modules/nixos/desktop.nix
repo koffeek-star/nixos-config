@@ -1,11 +1,10 @@
 { pkgs, ... }:
 
 {
-  # SDDM with Wayland greeter (required when services.xserver.enable is false)
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
-  };
+  # Classic X11 SDDM greeter avoids Wayland greeter black-screen/resume glitches
+  # on NVIDIA RTX 4070; Hyprland itself still runs on Wayland via UWSM.
+  services.xserver.enable = true;
+  services.displayManager.sddm.enable = true;
   services.displayManager.defaultSession = "hyprland-uwsm";
 
   # Hyprland compositor managed via UWSM for clean systemd user session targets

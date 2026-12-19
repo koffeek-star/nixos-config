@@ -43,6 +43,14 @@
 
   programs.zsh.enable = true;
 
+  # Run unpatched Linux binaries (external MCP servers, extensions, local tools)
+  programs.nix-ld.enable = true;
+
+  zramSwap.enable = true;
+
+  virtualisation.libvirtd.enable = true;
+  programs.virt-manager.enable = true;
+
   users.users.${username} = {
     isNormalUser = true;
     description = username;
@@ -54,6 +62,7 @@
       "audio"
       "i2c" # Enables DDC external monitor brightness control in Serpantinum
       "gamemode" # Enables GameMode renice permissions
+      "libvirtd"
     ];
   };
 

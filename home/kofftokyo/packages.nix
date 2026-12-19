@@ -12,6 +12,14 @@
     # Terminal (must be in user PATH on NixOS; Serpantinum only wraps it internally)
     kitty
 
+    # Media & audio stack (playerctl is used by Hyprland media keybinds)
+    playerctl
+    mpd
+    mpc
+    rmpc
+    cava
+    easyeffects
+
     # Daily CLI utilities
     btop
     fastfetch

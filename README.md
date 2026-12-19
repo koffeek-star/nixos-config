@@ -4,12 +4,12 @@
 
 ## Что включено
 
-- **Железо:** Intel Core i5-13600K (микрокод, `thermald`, ядро Linux 6.18 LTS по умолчанию) + NVIDIA RTX 4070 (открытые модули ядра `open = true`, `modesetting`, `nvidia-vaapi-driver`), Wi-Fi (`NetworkManager`), Bluetooth, звук через PipeWire.
-- **Рабочее окружение:** SDDM (Wayland) → **Hyprland** (через **UWSM**, Lua-конфиг) + **Serpantinum** (`github:ilyamiro/serpantinum` с файловым менеджером Ski и системным FileChooser-порталом).
+- **Железо:** Intel Core i5-13600K (микрокод, `thermald`, ядро Linux 6.18 LTS по умолчанию) + NVIDIA RTX 4070 (открытые модули ядра `open = true`, `modesetting`, `nvidia-vaapi-driver`), `zramSwap`, Wi-Fi (`NetworkManager`), Bluetooth, печать Pantum (`CUPS` + `pantum-driver`), виртуализация (`libvirtd` + `virt-manager`), звук через PipeWire (с правилом WirePlumber `51-bluez-no-autoswitch` против автопереключения AirPods Pro в HFP/HSP).
+- **Рабочее окружение:** классический SDDM (для стабильности на NVIDIA RTX 4070) → **Hyprland** (Wayland через **UWSM**, живые симлинки `mkOutOfStoreSymlink` на Lua-конфиги из `~/nixos-config`) + **Serpantinum** (`github:ilyamiro/serpantinum` с файловым менеджером Ski и системным FileChooser-порталом).
 - **Локаль и ввод:** `Asia/Yekaterinburg`, `en_US.UTF-8` (форматы `ru_RU.UTF-8`), раскладка `us,ru` с переключением по `Alt+Shift`.
 - **Игры:** Steam (с Remote Play, передачей игр по локальной сети и сессией Gamescope), GameMode, MangoHud.
-- **Приложения:** Firefox, Telegram Desktop, Google Antigravity (`antigravity-ide-fhs`, `antigravity-hub`, `antigravity-cli`), Kitty, `btop`, `fastfetch`, `ripgrep`, `fd`, `unzip`, `p7zip`, `wl-clipboard`.
-- **Прокси:** **Happ** (`github:d4hl/happ-nix/release`) с включённым TUN-демоном `happd`.
+- **Приложения и совместимость:** `programs.nix-ld`, Firefox, Telegram Desktop, Google Antigravity (`antigravity-ide-fhs`, `antigravity-hub`, `antigravity-cli`), Kitty, музыкальный стек (`playerctl`, `mpd`, `mpc`, `rmpc`, `cava`, `easyeffects`), `btop`, `fastfetch`, `ripgrep`, `fd`, `unzip`, `p7zip`, `wl-clipboard`.
+- **Прокси:** **Happ** (`github:d4hl/happ-nix/release`) с включённым TUN-демоном `happd` (в `modules/nixos/networking.nix` также оставлена закомментированная заготовка для `services.zapret`).
 - **Шелл:** Zsh (автодополнение, подсказки, подсветка синтаксиса, алиасы `rebuild` и `update`).
 
 > Конфиги `~/.config/kitty/kitty.conf`, `gtk.css` и `qt6ct.conf` намеренно **не** управляются как read-only симлинки Home Manager, чтобы автоподстройка тем **Matugen** внутри Serpantinum могла спокойно их редактировать.

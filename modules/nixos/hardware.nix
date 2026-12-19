@@ -46,7 +46,21 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    wireplumber.enable = true;
+    wireplumber = {
+      enable = true;
+      # Prevent AirPods Pro from auto-switching to HFP/HSP headset mode (keeps AAC)
+      extraConfig."51-bluez-no-autoswitch" = {
+        "wireplumber.settings" = {
+          "bluetooth.autoswitch-to-headset-profile" = false;
+        };
+      };
+    };
+  };
+
+  # Printing (Pantum)
+  services.printing = {
+    enable = true;
+    drivers = [ pkgs.pantum-driver ];
   };
 
   # Wi-Fi & Bluetooth

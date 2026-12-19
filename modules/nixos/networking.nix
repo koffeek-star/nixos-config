@@ -12,4 +12,14 @@
     enable = true;
     tunMode.enable = true;
   };
+
+  # Optional DPI bypass via zapret. Do not enable blindly alongside Happ TUN
+  # mode without tuning `params` to avoid routing/filtering conflicts.
+  # services.zapret = {
+  #   enable = true;
+  #   params = [
+  #     "--dpi-desync=fake,disorder2"
+  #     "--dpi-desync-ttl=5"
+  #   ];
+  # };
 }
