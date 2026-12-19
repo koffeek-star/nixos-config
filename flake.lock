@@ -1,0 +1,215 @@
+{
+  "nodes": {
+    "areofyl-fetch": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797704592,
+        "narHash": "sha256-Pc6iIVSGXI37frak9sygfJ4G0yr50iydx4JgqUI6TVQ=",
+        "owner": "areofyl",
+        "repo": "fetch",
+        "rev": "d983a6ac9e92b72299e258dbb2c304ca745d2336",
+        "type": "github"
+      },
+      "original": {
+        "owner": "areofyl",
+        "repo": "fetch",
+        "type": "github"
+      }
+    },
+    "happ-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797001867,
+        "narHash": "sha256-1nhhmPuPNG0OoEexG25eXY9DY1WVm7cAZMdPzU5QVDQ=",
+        "owner": "d4hl",
+        "repo": "happ-nix",
+        "rev": "bd26eb6566b1270bbd25f6d41ec0c5786c20d93d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "d4hl",
+        "ref": "release",
+        "repo": "happ-nix",
+        "type": "github"
+      }
+    },
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797631142,
+        "narHash": "sha256-c9rrvbLgGgexQwot/5DPVymKy+qTZk0YuGo+g38OV9I=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "6249d08823f93dc35cb6fdfaeab58acce9de216a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "areofyl-fetch": "areofyl-fetch",
+        "happ-nix": "happ-nix",
+        "home-manager": "home-manager",
+        "nixpkgs": "nixpkgs",
+        "serpantinum": "serpantinum",
+        "tg-ws-proxy-src": "tg-ws-proxy-src",
+        "zapret-discord-youtube": "zapret-discord-youtube"
+      }
+    },
+    "serpantinum": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2",
+        "serpantinum-wallpapers": "serpantinum-wallpapers",
+        "ski": "ski"
+      },
+      "locked": {
+        "lastModified": 1797582425,
+        "narHash": "sha256-W1Wct843WTWYsc4hnJolxuAAYbufMNkg6BiWkb6jZJY=",
+        "owner": "ilyamiro",
+        "repo": "serpantinum",
+        "rev": "1d66ea8a6c1ad083c06436241842225063590608",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ilyamiro",
+        "repo": "serpantinum",
+        "type": "github"
+      }
+    },
+    "serpantinum-wallpapers": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796330207,
+        "narHash": "sha256-K8GhgY+FXeWu//V1ggIl/3fTAG5usOe9lNwRQ8q6CBc=",
+        "owner": "ilyamiro",
+        "repo": "shell-wallpapers",
+        "rev": "6c9517d02470623fa98c742bfd9d3a305a24ecc1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ilyamiro",
+        "repo": "shell-wallpapers",
+        "type": "github"
+      }
+    },
+    "ski": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797409539,
+        "narHash": "sha256-yzTDZZmSEvU6HMlmnN4mkSBEVTKLtwaOMJD20EIkZNs=",
+        "owner": "ilyamiro",
+        "repo": "Ski",
+        "rev": "7a048eb26371dbebf890fe43ebdf12061ee6b197",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ilyamiro",
+        "repo": "Ski",
+        "type": "github"
+      }
+    },
+    "tg-ws-proxy-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797174733,
+        "narHash": "sha256-x1Uj6heW8s5L23YJGHE9BA50vPzjiwni2WagCJbHfV0=",
+        "owner": "Flowseal",
+        "repo": "tg-ws-proxy",
+        "rev": "22e3bb111c68856f873bd1514be59afadc07e605",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Flowseal",
+        "repo": "tg-ws-proxy",
+        "type": "github"
+      }
+    },
+    "zapret-discord-youtube": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "zapret-flowseal": "zapret-flowseal"
+      },
+      "locked": {
+        "lastModified": 1797449735,
+        "narHash": "sha256-9ghz9cjaSsFwW/tEhtA5Y85FP336XJZ2f9GxTss/Fnc=",
+        "owner": "kartavkun",
+        "repo": "zapret-discord-youtube",
+        "rev": "455d38f187513931795fc4103d5ada9a0f572d96",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kartavkun",
+        "repo": "zapret-discord-youtube",
+        "type": "github"
+      }
+    },
+    "zapret-flowseal": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795846956,
+        "narHash": "sha256-sTBg7Z8T/byECStN6/ig5dmdG3Ou5AJ9eQwNsU4tnag=",
+        "owner": "Flowseal",
+        "repo": "zapret-discord-youtube",
+        "rev": "d65f224cba6017aac321737dfc7d9e5b77663890",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Flowseal",
+        "repo": "zapret-discord-youtube",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

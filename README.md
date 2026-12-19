@@ -8,7 +8,7 @@
 - **Рабочее окружение:** классический SDDM (для стабильности на NVIDIA RTX 4070) → **Hyprland** (Wayland через **UWSM**, живые симлинки `mkOutOfStoreSymlink` на Lua-конфиги из `~/nixos-config`, `hypridle` для защиты OLED-экрана, `hyprpolkitagent`) + **Serpantinum** (`github:ilyamiro/serpantinum` с файловым менеджером Ski и системным FileChooser-порталом), шрифты включая `noto-fonts-cjk-sans`.
 - **Локаль и ввод:** `Asia/Yekaterinburg`, `en_US.UTF-8` (форматы `ru_RU.UTF-8`), раскладка `us,ru` с переключением по `Alt+Shift`.
 - **Игры:** Steam (с Remote Play, передачей игр по локальной сети и сессией Gamescope), GameMode, MangoHud, Prism Launcher, Heroic Games Launcher.
-- **Приложения и совместимость:** `programs.nix-ld`, `flatpak`, Firefox, Telegram Desktop, Discord, Thunderbird, Obsidian, LibreOffice, Gwenview, LocalSend, Google Antigravity (`antigravity-ide-fhs`, `antigravity-hub`, `antigravity-cli`), Kitty, музыкальный и медиа-стек (`mpd` + `mpd-mpris` как user-сервисы, `playerctl`, `mpc`, `rmpc`, `cava`, `easyeffects`, `pavucontrol`, `spotify`, `vlc`, `obs-studio`, `gpu-screen-recorder`, `yt-dlp`), dev/CLI (`gh`, `jq`, `fzf`, `neovim`, `nodejs`, `python3`, `claude-code`, `btop`, `fastfetch`, `ripgrep`, `fd`, `unzip`, `p7zip`, `wl-clipboard`).
+- **Приложения и совместимость:** `programs.nix-ld`, `flatpak`, Firefox, Telegram Desktop, Discord, Thunderbird, Obsidian, LibreOffice, Gwenview, LocalSend, Google Antigravity (`antigravity-ide-fhs`, `antigravity-hub`, `antigravity-cli`), Kitty, музыкальный и медиа-стек (`mpd` + `mpd-mpris` как user-сервисы, `playerctl`, `mpc`, `rmpc`, `cava`, `easyeffects`, `pavucontrol`, `spotify`, `vlc`, `obs-studio`, `gpu-screen-recorder`, `yt-dlp`), dev/CLI (`gh`, `jq`, `fzf`, `neovim`, `nodejs`, `python3`, `# claude-code`, `btop`, `fastfetch`, `ripgrep`, `fd`, `unzip`, `p7zip`, `wl-clipboard`).
 - **Прокси:** **Happ** (`github:d4hl/happ-nix/release`) с включённым TUN-демоном `happd` (в `modules/nixos/networking.nix` также оставлена закомментированная заготовка для `services.zapret`).
 - **Шелл:** Zsh (автодополнение, подсказки, подсветка синтаксиса, алиасы `rebuild` и `update`).
 
@@ -23,7 +23,8 @@
 | `Super + E` | Файловый менеджер Ski |
 | `Super + D` | Лаунчер приложений |
 | `Super + C` | История буфера обмена |
-| `Super + M` | Музыкальный плеер |
+| `Super + Q` | Музыкальный плеер (Serpantinum) |
+| `Super + M` | Музыкальный плеер (`rmpc`) |
 | `Super + B` | Системная панель |
 | `Super + W` | Выбор обоев |
 | `Super + S` | Календарь |
@@ -33,7 +34,7 @@
 | `Super + A` | Автоскрытие панели |
 | `Super + L` | Блокировка экрана |
 | `Super + R` | Перезагрузка Serpantinum |
-| `Super + Q` | Закрыть окно |
+| `Alt + F4` | Закрыть окно |
 | `Super + Alt + F` | Развернуть окно |
 | `Super + Shift + F` | Плавающий режим |
 | `Super + Стрелки` | Переключение фокуса |

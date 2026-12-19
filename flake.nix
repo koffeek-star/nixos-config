@@ -18,6 +18,21 @@
       url = "github:d4hl/happ-nix/release";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    areofyl-fetch = {
+      url = "github:areofyl/fetch";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    zapret-discord-youtube = {
+      url = "github:kartavkun/zapret-discord-youtube";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    tg-ws-proxy-src = {
+      url = "github:Flowseal/tg-ws-proxy";
+      flake = false;
+    };
   };
 
   outputs =
@@ -27,6 +42,7 @@
       home-manager,
       serpantinum,
       happ-nix,
+      zapret-discord-youtube,
       ...
     }@inputs:
     let
@@ -50,6 +66,7 @@
           ./hosts/${hostname}
           serpantinum.nixosModules.default
           happ-nix.nixosModules.default
+          zapret-discord-youtube.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager = {

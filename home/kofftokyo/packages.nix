@@ -43,7 +43,7 @@
     neovim
     nodejs
     python3
-    claude-code
+    # claude-code
     btop
     fastfetch
     ripgrep

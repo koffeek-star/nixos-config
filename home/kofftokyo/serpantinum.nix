@@ -19,10 +19,11 @@
         weatherUnit = "metric";
         weatherInterval = 30;
         location = {
-          city = "Yekaterinburg";
+          city = "Тобольск";
           timezone = "Asia/Yekaterinburg";
-          latitude = 56.8389;
-          longitude = 60.6057;
+          latitude = 58.1981;
+          longitude = 68.2546;
+          source = "manual";
         };
       };
 

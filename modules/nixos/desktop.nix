@@ -1,10 +1,20 @@
-{ pkgs, ... }:
+{ pkgs, serpantinum, ... }:
 
+let
+  serpantinumSddmTheme = pkgs.runCommand "sddm-theme-material-you" { } ''
+    mkdir -p "$out/share/sddm/themes"
+    cp -r "${serpantinum.packages.${pkgs.stdenv.hostPlatform.system}.default}/share/serpantinum/config/sddm/themes/material-you" \
+      "$out/share/sddm/themes/material-you"
+  '';
+in
 {
   # Classic X11 SDDM greeter avoids Wayland greeter black-screen/resume glitches
   # on NVIDIA RTX 4070; Hyprland itself still runs on Wayland via UWSM.
   services.xserver.enable = true;
-  services.displayManager.sddm.enable = true;
+  services.displayManager.sddm = {
+    enable = true;
+    theme = "material-you";
+  };
   services.displayManager.defaultSession = "hyprland-uwsm";
 
   # Hyprland compositor managed via UWSM for clean systemd user session targets
@@ -25,6 +35,7 @@
   environment.systemPackages = with pkgs; [
     adw-gtk3
     qt6Packages.qt6ct
+    serpantinumSddmTheme
   ];
 
   # Wayland + NVIDIA RTX 4070 session environment variables.

@@ -13,13 +13,10 @@
     tunMode.enable = true;
   };
 
-  # Optional DPI bypass via zapret. Do not enable blindly alongside Happ TUN
-  # mode without tuning `params` to avoid routing/filtering conflicts.
-  # services.zapret = {
-  #   enable = true;
-  #   params = [
-  #     "--dpi-desync=fake,disorder2"
-  #     "--dpi-desync-ttl=5"
-  #   ];
-  # };
+  # Zapret2 + Flowseal strategies (avoid running simultaneously with active Happ TUN)
+  services.zapret-discord-youtube = {
+    enable = true;
+    configName = "general (ALT)";
+    testTools.enable = true;
+  };
 }
