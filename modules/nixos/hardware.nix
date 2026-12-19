@@ -63,6 +63,15 @@
     drivers = [ pkgs.pantum-driver ];
   };
 
+  # RGB & monitoring tools.
+  # Note: openlinkhub has no built-in NixOS service module yet; the package is
+  # installed for manual/systemd setup if you use Corsair Link hardware.
+  services.hardware.openrgb.enable = true;
+  environment.systemPackages = with pkgs; [
+    openlinkhub
+    nvtopPackages.nvidia
+  ];
+
   # Wi-Fi & Bluetooth
   networking.networkmanager.enable = true;
   hardware.bluetooth = {

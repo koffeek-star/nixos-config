@@ -1,4 +1,4 @@
-{ username, ... }:
+{ config, username, ... }:
 
 {
   imports = [
@@ -24,12 +24,59 @@
 
   programs.git = {
     enable = true;
-    # Uncomment and fill in your identity:
-    # settings.user = {
-    #   name = "Your Name";
-    #   email = "you@example.com";
-    # };
+    settings.user = {
+      name = "koffeek-star";
+      email = "84628314+koffeek-star@users.noreply.github.com";
+    };
   };
+
+  services.hyprpolkitagent.enable = true;
+
+  services.hypridle = {
+    enable = true;
+    settings = {
+      general = {
+        lock_cmd = "serpantinum lock";
+        before_sleep_cmd = "loginctl lock-session";
+        after_sleep_cmd = "hyprctl dispatch dpms on";
+      };
+      listener = [
+        {
+          timeout = 300; # 5 min: DPMS off to protect OLED panel
+          on-timeout = "hyprctl dispatch dpms off";
+          on-resume = "hyprctl dispatch dpms on";
+        }
+        {
+          timeout = 600; # 10 min: lock session
+          on-timeout = "loginctl lock-session";
+        }
+      ];
+    };
+  };
+
+  services.mpd = {
+    enable = true;
+    musicDirectory = "${config.home.homeDirectory}/Music";
+    network = {
+      listenAddress = "127.0.0.1";
+      port = 6600;
+    };
+    extraConfig = ''
+      auto_update "yes"
+      audio_output {
+        type "pipewire"
+        name "PipeWire Sound Server"
+        mixer_type "software"
+      }
+      audio_output {
+        type "fifo"
+        name "Cava Visualizer"
+        path "/tmp/mpd.fifo"
+        format "44100:16:2"
+      }
+    '';
+  };
+  services.mpd-mpris.enable = true;
 
   programs.zsh = {
     enable = true;

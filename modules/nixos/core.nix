@@ -46,6 +46,12 @@
   # Run unpatched Linux binaries (external MCP servers, extensions, local tools)
   programs.nix-ld.enable = true;
 
+  security.polkit.enable = true;
+  services.fstrim.enable = true;
+  services.flatpak.enable = true;
+  programs.localsend.enable = true;
+  programs.gpu-screen-recorder.enable = true;
+
   zramSwap.enable = true;
 
   virtualisation.libvirtd.enable = true;
@@ -73,5 +79,6 @@
     wget
     pciutils
     usbutils
+    smartmontools
   ];
 }

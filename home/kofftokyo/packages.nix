@@ -12,15 +12,38 @@
     # Terminal (must be in user PATH on NixOS; Serpantinum only wraps it internally)
     kitty
 
-    # Media & audio stack (playerctl is used by Hyprland media keybinds)
+    # Media & audio stack (playerctl is used by Hyprland media keybinds;
+    # mpd and mpd-mpris are provided by their Home Manager services)
     playerctl
-    mpd
     mpc
     rmpc
     cava
     easyeffects
+    pavucontrol
+    spotify
+    vlc
+    obs-studio
+    yt-dlp
 
-    # Daily CLI utilities
+    # Work, notes & communication
+    obsidian
+    libreoffice-fresh
+    kdePackages.gwenview
+    thunderbird
+    discord
+
+    # Games (Steam is enabled in modules/nixos/gaming.nix)
+    prismlauncher
+    heroic
+
+    # Daily CLI & dev utilities
+    gh
+    jq
+    fzf
+    neovim
+    nodejs
+    python3
+    claude-code
     btop
     fastfetch
     ripgrep

@@ -4,11 +4,11 @@
 
 ## Что включено
 
-- **Железо:** Intel Core i5-13600K (микрокод, `thermald`, ядро Linux 6.18 LTS по умолчанию) + NVIDIA RTX 4070 (открытые модули ядра `open = true`, `modesetting`, `nvidia-vaapi-driver`), `zramSwap`, Wi-Fi (`NetworkManager`), Bluetooth, печать Pantum (`CUPS` + `pantum-driver`), виртуализация (`libvirtd` + `virt-manager`), звук через PipeWire (с правилом WirePlumber `51-bluez-no-autoswitch` против автопереключения AirPods Pro в HFP/HSP).
-- **Рабочее окружение:** классический SDDM (для стабильности на NVIDIA RTX 4070) → **Hyprland** (Wayland через **UWSM**, живые симлинки `mkOutOfStoreSymlink` на Lua-конфиги из `~/nixos-config`) + **Serpantinum** (`github:ilyamiro/serpantinum` с файловым менеджером Ski и системным FileChooser-порталом).
+- **Железо:** Intel Core i5-13600K (микрокод, `thermald`, ядро Linux 6.18 LTS по умолчанию) + NVIDIA RTX 4070 (открытые модули ядра `open = true`, `modesetting`, `nvidia-vaapi-driver`, `nvtop`), `zramSwap`, `fstrim`, `smartmontools`, Wi-Fi (`NetworkManager`), Bluetooth, печать Pantum (`CUPS` + `pantum-driver`), виртуализация (`libvirtd` + `virt-manager`), RGB/периферия (`openrgb`, пакет `openlinkhub`), звук через PipeWire (с правилом WirePlumber `51-bluez-no-autoswitch` против автопереключения AirPods Pro в HFP/HSP).
+- **Рабочее окружение:** классический SDDM (для стабильности на NVIDIA RTX 4070) → **Hyprland** (Wayland через **UWSM**, живые симлинки `mkOutOfStoreSymlink` на Lua-конфиги из `~/nixos-config`, `hypridle` для защиты OLED-экрана, `hyprpolkitagent`) + **Serpantinum** (`github:ilyamiro/serpantinum` с файловым менеджером Ski и системным FileChooser-порталом), шрифты включая `noto-fonts-cjk-sans`.
 - **Локаль и ввод:** `Asia/Yekaterinburg`, `en_US.UTF-8` (форматы `ru_RU.UTF-8`), раскладка `us,ru` с переключением по `Alt+Shift`.
-- **Игры:** Steam (с Remote Play, передачей игр по локальной сети и сессией Gamescope), GameMode, MangoHud.
-- **Приложения и совместимость:** `programs.nix-ld`, Firefox, Telegram Desktop, Google Antigravity (`antigravity-ide-fhs`, `antigravity-hub`, `antigravity-cli`), Kitty, музыкальный стек (`playerctl`, `mpd`, `mpc`, `rmpc`, `cava`, `easyeffects`), `btop`, `fastfetch`, `ripgrep`, `fd`, `unzip`, `p7zip`, `wl-clipboard`.
+- **Игры:** Steam (с Remote Play, передачей игр по локальной сети и сессией Gamescope), GameMode, MangoHud, Prism Launcher, Heroic Games Launcher.
+- **Приложения и совместимость:** `programs.nix-ld`, `flatpak`, Firefox, Telegram Desktop, Discord, Thunderbird, Obsidian, LibreOffice, Gwenview, LocalSend, Google Antigravity (`antigravity-ide-fhs`, `antigravity-hub`, `antigravity-cli`), Kitty, музыкальный и медиа-стек (`mpd` + `mpd-mpris` как user-сервисы, `playerctl`, `mpc`, `rmpc`, `cava`, `easyeffects`, `pavucontrol`, `spotify`, `vlc`, `obs-studio`, `gpu-screen-recorder`, `yt-dlp`), dev/CLI (`gh`, `jq`, `fzf`, `neovim`, `nodejs`, `python3`, `claude-code`, `btop`, `fastfetch`, `ripgrep`, `fd`, `unzip`, `p7zip`, `wl-clipboard`).
 - **Прокси:** **Happ** (`github:d4hl/happ-nix/release`) с включённым TUN-демоном `happd` (в `modules/nixos/networking.nix` также оставлена закомментированная заготовка для `services.zapret`).
 - **Шелл:** Zsh (автодополнение, подсказки, подсветка синтаксиса, алиасы `rebuild` и `update`).
 
@@ -97,7 +97,6 @@ sudo nixos-rebuild switch --flake ~/nixos-config#nixos
 ## Что стоит настроить под себя
 
 - **Мониторы:** `home/kofftokyo/hyprland/config/monitors.lua` (узнать имя выхода и доступные герцовки можно командой `hyprctl monitors`).
-- **Git-профиль:** раскомментируйте `settings.user.name` и `settings.user.email` в `home/kofftokyo/default.nix`.
 - **Dual-boot с Windows:** если нужен GRUB вместо `systemd-boot`, замените секцию `boot.loader` в `hosts/nixos/default.nix` (в `systemd-boot` также можно подложить EFI-загрузчик Windows).
 - **Безопасность Happ (`happd`):** в `modules/nixos/networking.nix` включён `programs.happ.tunMode.enable = true;`, который запускает демон `happd` от имени `root`. Если вам нужен только SOCKS/HTTP-прокси без TUN-режима, переключите `tunMode.enable` на `false`.
 - **Flake и Serpantinum:** у входа `serpantinum` в `flake.nix` намеренно **не** задан `inputs.nixpkgs.follows`, чтобы не ломать его проверенные версии `quickshell` и Rust-зависимостей.
