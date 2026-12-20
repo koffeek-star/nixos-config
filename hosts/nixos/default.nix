@@ -8,6 +8,7 @@
     ../../modules/nixos/desktop.nix
     ../../modules/nixos/gaming.nix
     ../../modules/nixos/networking.nix
+    ../../modules/nixos/zapret-gui.nix
   ];
 
   networking.hostName = hostname;
