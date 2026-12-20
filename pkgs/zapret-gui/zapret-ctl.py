@@ -694,9 +694,23 @@ def cmd_vpn_sub_refresh(target_id=""):
 
 def tcp_ping(node):
     try:
-        t0 = time.monotonic()
-        with socket.create_connection((node["host"], int(node["port"])), timeout=1.5):
-            return int(round((time.monotonic() - t0) * 1000))
+        infos = socket.getaddrinfo(node["host"], int(node["port"]), type=socket.SOCK_STREAM)
+        if not infos:
+            return -1
+        af, socktype, proto, _, sa = infos[0]
+        best = None
+        for _ in range(2):
+            try:
+                t0 = time.monotonic()
+                with socket.socket(af, socktype, proto) as s:
+                    s.settimeout(1.2)
+                    s.connect(sa)
+                ms = int(round((time.monotonic() - t0) * 1000))
+                if best is None or ms < best:
+                    best = ms
+            except OSError:
+                continue
+        return best if best is not None else -1
     except (OSError, ValueError):
         return -1
 
