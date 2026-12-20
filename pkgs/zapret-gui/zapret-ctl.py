@@ -446,7 +446,166 @@ def fetch_sub(url):
     return title or u.netloc, body
 
 
+def parse_xray_stream(ss, host):
+    out = {}
+    if not isinstance(ss, dict):
+        return out
+    sec = str(ss.get("security") or "none").lower()
+    if sec in ("tls", "reality"):
+        rs = ss.get("realitySettings") if sec == "reality" else ss.get("tlsSettings")
+        rs = rs if isinstance(rs, dict) else {}
+        tls = {"enabled": True}
+        sni = rs.get("serverName") or host
+        if sni:
+            tls["server_name"] = sni
+        if rs.get("allowInsecure") is True:
+            tls["insecure"] = True
+        alpn = rs.get("alpn")
+        if isinstance(alpn, list) and alpn:
+            tls["alpn"] = [str(x) for x in alpn if x]
+        fp = rs.get("fingerprint") or ("chrome" if sec == "reality" else "")
+        if fp:
+            tls["utls"] = {"enabled": True, "fingerprint": str(fp)}
+        if sec == "reality":
+            pbk = str(rs.get("publicKey") or "")
+            if not pbk:
+                raise ValueError("reality: отсутствует publicKey")
+            tls["reality"] = {
+                "enabled": True,
+                "public_key": pbk,
+                "short_id": str(rs.get("shortId") or ""),
+            }
+        out["tls"] = tls
+
+    net = str(ss.get("network") or "tcp").lower()
+    if net == "grpc":
+        gs = ss.get("grpcSettings") or {}
+        out["transport"] = {"type": "grpc", "service_name": str(gs.get("serviceName") or "")}
+    elif net == "ws":
+        ws = ss.get("wsSettings") or {}
+        tr = {"type": "ws", "path": str(ws.get("path") or "/")}
+        headers = ws.get("headers")
+        if isinstance(headers, dict) and headers.get("Host"):
+            tr["headers"] = {"Host": str(headers["Host"])}
+        out["transport"] = tr
+    elif net == "httpupgrade":
+        hs = ss.get("httpupgradeSettings") or {}
+        tr = {"type": "httpupgrade", "path": str(hs.get("path") or "/")}
+        if hs.get("host"):
+            tr["host"] = str(hs["host"])
+        out["transport"] = tr
+    elif net in ("http", "h2"):
+        hs = ss.get("httpSettings") or {}
+        tr = {"type": "http", "path": str(hs.get("path") or "/")}
+        if isinstance(hs.get("host"), list) and hs["host"]:
+            tr["host"] = [str(x) for x in hs["host"] if x]
+        out["transport"] = tr
+    return out
+
+
+def parse_xray_outbound(d, remarks="", sub_id=""):
+    proto_raw = str(d.get("protocol") or "").lower()
+    settings = d.get("settings") or {}
+    ss = d.get("streamSettings") or {}
+    tag = str(d.get("tag") or "")
+
+    if proto_raw == "vless":
+        vnext = (settings.get("vnext") or [{}])[0]
+        user = (vnext.get("users") or [{}])[0]
+        host = str(vnext.get("address") or "").strip()
+        port = int(vnext.get("port") or 0)
+        uid = str(user.get("id") or "").strip()
+        if not host or not (1 <= port <= 65535) or not uid:
+            raise ValueError("vless json: некорректные address/port/id")
+        ob = {"type": "vless", "server": host, "server_port": port, "uuid": uid, "packet_encoding": "xudp"}
+        if user.get("flow"):
+            ob["flow"] = str(user["flow"])
+        ob.update(parse_xray_stream(ss, host))
+        proto = "VLESS"
+    elif proto_raw == "vmess":
+        vnext = (settings.get("vnext") or [{}])[0]
+        user = (vnext.get("users") or [{}])[0]
+        host = str(vnext.get("address") or "").strip()
+        port = int(vnext.get("port") or 0)
+        uid = str(user.get("id") or "").strip()
+        if not host or not (1 <= port <= 65535) or not uid:
+            raise ValueError("vmess json: некорректные address/port/id")
+        ob = {
+            "type": "vmess",
+            "server": host,
+            "server_port": port,
+            "uuid": uid,
+            "security": str(user.get("security") or "auto"),
+            "alter_id": int(user.get("alterId") or 0),
+        }
+        ob.update(parse_xray_stream(ss, host))
+        proto = "VMESS"
+    elif proto_raw == "trojan":
+        srv = (settings.get("servers") or [{}])[0]
+        host = str(srv.get("address") or "").strip()
+        port = int(srv.get("port") or 0)
+        pw = str(srv.get("password") or "")
+        if not host or not (1 <= port <= 65535) or not pw:
+            raise ValueError("trojan json: некорректные address/port/password")
+        ob = {"type": "trojan", "server": host, "server_port": port, "password": pw}
+        ob.update(parse_xray_stream(ss, host))
+        proto = "TROJAN"
+    elif proto_raw == "shadowsocks":
+        srv = (settings.get("servers") or [{}])[0]
+        host = str(srv.get("address") or "").strip()
+        port = int(srv.get("port") or 0)
+        method = str(srv.get("method") or "")
+        pw = str(srv.get("password") or "")
+        if not host or not (1 <= port <= 65535) or not method or not pw:
+            raise ValueError("shadowsocks json: некорректные параметры")
+        ob = {"type": "shadowsocks", "server": host, "server_port": port, "method": method, "password": pw}
+        proto = "SS"
+    else:
+        return None
+
+    name = (remarks or (tag if tag not in ("proxy", "out", "") else "") or f"{host}:{port}").strip()
+    nid = hashlib.sha256(json.dumps(ob, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+    return {"id": nid, "name": name, "proto": proto, "host": host, "port": port, "subId": sub_id, "ping": None, "outbound": ob}
+
+
+def parse_json_nodes(text, sub_id=""):
+    data = json.loads(text)
+    items = data if isinstance(data, list) else [data]
+    nodes = []
+    last_err = ""
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        remarks = str(item.get("remarks") or item.get("tag") or "").strip()
+        outbounds = item.get("outbounds") if isinstance(item.get("outbounds"), list) else [item]
+        for ob_raw in outbounds:
+            if not isinstance(ob_raw, dict):
+                continue
+            try:
+                node = None
+                if "protocol" in ob_raw:
+                    node = parse_xray_outbound(ob_raw, remarks=remarks, sub_id=sub_id)
+                elif ob_raw.get("type") in ALLOWED_OUTBOUND_TYPES:
+                    ob = sanitize_outbound(ob_raw)
+                    name = (str(ob_raw.get("tag") or "") if ob_raw.get("tag") not in ("proxy", "", None) else remarks) or f"{ob['server']}:{ob['server_port']}"
+                    nid = hashlib.sha256(json.dumps(ob, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+                    proto = "SS" if ob["type"] == "shadowsocks" else ("HY2" if ob["type"] == "hysteria2" else ob["type"].upper())
+                    node = {"id": nid, "name": name, "proto": proto, "host": ob["server"], "port": ob["server_port"], "subId": sub_id, "ping": None, "outbound": ob}
+                if node:
+                    check_sb_config(build_sb_config(node["outbound"], mode="proxy", ru_direct=True))
+                    nodes.append(node)
+            except (ValueError, TypeError, KeyError, IndexError) as e:
+                last_err = str(e)
+    return nodes, last_err
+
+
 def parse_valid_nodes(text, sub_id=""):
+    raw = text.strip()
+    if raw.startswith("{") or raw.startswith("["):
+        try:
+            return parse_json_nodes(raw, sub_id=sub_id)
+        except json.JSONDecodeError as e:
+            return [], f"ошибка JSON: {e}"
     nodes = []
     last_err = ""
     for uri in extract_uris(text):

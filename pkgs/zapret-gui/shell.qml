@@ -1028,7 +1028,7 @@ ShellRoot {
                                             onAccepted: if (text.trim() && !userProc.running) root.runUser("Добавление ключа", ["vpn-add", root.b64(text.trim())], true)
                                             Label2 {
                                                 anchors.verticalCenter: parent.verticalCenter
-                                                text: "vless://, vmess://, trojan://, ss://, hy2:// или https:// подписка…"
+                                                text: "vless://, vmess://, trojan://, ss://, hy2://, https:// или JSON…"
                                                 visible: !keyInput.text && !keyInput.activeFocus
                                             }
                                         }
