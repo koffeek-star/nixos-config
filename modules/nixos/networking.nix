@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 
 {
   networking.firewall.enable = true;
@@ -7,11 +7,12 @@
   # `tunMode.enable = true`.
 
   # Happ proxy client with privileged `happd` daemon for TUN mode.
-  # Warning: `happd` runs as root; disable `tunMode.enable` if you only need SOCKS/HTTP proxy.
+  # Autostart is disabled so `happd` only runs when started manually in GUI.
   programs.happ = {
     enable = true;
     tunMode.enable = true;
   };
+  systemd.services.happd.wantedBy = lib.mkForce [ ];
 
   # Zapret2 + Flowseal strategies (avoid running simultaneously with active Happ TUN)
   services.zapret-discord-youtube = {
