@@ -187,7 +187,7 @@ ShellRoot {
         return ms + " ms"
     }
 
-    function b64(s) { return Qt.btoa(unescape(encodeURIComponent(s))) }
+    function b64(s) { return Qt.btoa(s) }
 
     Timer { id: infoTimer; interval: 4500; onTriggered: root.infoText = "" }
 
